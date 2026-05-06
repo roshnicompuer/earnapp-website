@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Earn App Admin</title>
+</head>
+<body>
+
+<h2>Withdraw Requests</h2>
+<div id="list"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+db.collection("withdraw_requests")
+  .where("status","==","pending")
+  .get()
+  .then(snapshot => {
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      document.getElementById("list").innerHTML +=
+        `<p>${data.userId} - ₹${data.amount}</p>`;
+    });
+  });
+</script>
+
+</body>
+</html>
